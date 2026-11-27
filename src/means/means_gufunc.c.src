@@ -728,7 +728,7 @@ static struct PyModuleDef moduledef = {
 "\n"                                                                       \
 "Power mean (aka generalized mean) of x.\n"                                \
 "\n"                                                                       \
-"The geometric mean of [x1, x2, ..., xn] is (sum(xi**p)/n)**(1/p).\n"      \
+"The power mean of [x1, x2, ..., xn] is (sum(xi**p)/n)**(1/p).\n"          \
 "If any value in x is negative, nan is returned.\n"
 
 #define PMEANW_DOCSTRING \
@@ -792,7 +792,7 @@ PyMODINIT_FUNC PyInit__means(void)
     }
 
     // Create the pmeanw ufunc.
-    if (ul_define_gufunc(module, "pmeanw", PMEAN_DOCSTRING, "(n),(n),()->()",
+    if (ul_define_gufunc(module, "pmeanw", PMEANW_DOCSTRING, "(n),(n),()->()",
                          PMEANW_NTYPES,
                          pmeanw_funcs, pmeanw_data, pmeanw_typecodes) == NULL) {
         Py_DECREF(module);
